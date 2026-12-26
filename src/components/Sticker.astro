@@ -1,0 +1,37 @@
+---
+import { type Placed, spots } from "../lid.ts";
+
+type Props = Placed & { i: number };
+const { id, art, wide, tall, link, i } = Astro.props;
+const Tag = link ? "a" : "div";
+const out = link && !link.to.startsWith("#") && !link.to.startsWith("mailto:");
+const css = { ...spots(wide, tall), "--i": i, "aspect-ratio": `${art.w}/${art.h}` };
+const box = `0 0 ${art.w} ${art.h}`;
+---
+<Tag
+  class:list={["sticker", !tall && "wideonly"]}
+  data-sticker={id}
+  style={css}
+  href={link?.to}
+  aria-label={link?.says}
+  aria-hidden={link || id === "hello" ? undefined : "true"}
+  draggable="false"
+  {...(out ? { target: "_blank", rel: "noopener" } : {})}
+>
+  <svg class="shade" viewBox={box} aria-hidden="true"><use href={`#shape-${id}`} stroke-width={art.rim * 2} /></svg>
+  <svg class="face" viewBox={box} aria-hidden="true">
+    <g class="rim" stroke-width={art.rim * 2}><g id={`shape-${id}`} set:html={art.shape} /></g>
+    <Fragment set:html={art.art} />
+  </svg>
+  <span class="lift" aria-hidden="true"><span class="flap">
+    <svg class="back" viewBox={box}>
+      <defs>
+        <linearGradient id={`fold-${id}`} gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#9d9685" /><stop offset=".3" stop-color="#efeadc" /><stop offset="1" stop-color="#dcd5c3" />
+        </linearGradient>
+      </defs>
+      <use href={`#shape-${id}`} fill={`url(#fold-${id})`} stroke={`url(#fold-${id})`} stroke-width={art.rim * 2} />
+    </svg>
+  </span></span>
+  <slot />
+</Tag>

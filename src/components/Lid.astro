@@ -1,0 +1,43 @@
+---
+import { LID, spots } from "../lid.ts";
+import { ME } from "../me.ts";
+import Sticker from "./Sticker.astro";
+---
+<header class="top">
+  <div class="lid">
+    {
+      LID.map(({ id, art, wide, tall }) => (
+        <svg class:list={["ghost", !tall && "wideonly"]} style={spots(wide, tall)} viewBox={`0 0 ${art.w} ${art.h}`} aria-hidden="true">
+          <use href={`#shape-${id}`} stroke-width={art.rim * 2} />
+        </svg>
+      ))
+    }
+    <p class="vinyl"><span>I make software</span> <span>you can poke at.</span></p>
+    {
+      LID.map((s, i) => (
+        <Sticker {...s} i={i}>
+          {s.id === "hello" && (
+            <button type="button" id="say" class="say" aria-label="Hear how you say my name, hij-ret" />
+          )}
+        </Sticker>
+      ))
+    }
+    <div class="notch"></div>
+  </div>
+  <div class="desk">
+    <h1>{ME.name}</h1>
+    <p>
+      Software development and network engineering student at Sheridan, in Ontario.{" "}
+      <span id="hint">The stickers peel off btw.</span>
+      <button type="button" id="putback" class="textlink" hidden>Put the stickers back</button>
+    </p>
+    <nav aria-label="Page">
+      <a href="#headsign">Projects</a>
+      <a href="#about">About</a>
+      <a href={`mailto:${ME.mail}`}>Email</a>
+      <a href={ME.github}>GitHub</a>
+      <a href={ME.linkedin}>LinkedIn</a>
+      <button type="button" id="quiet" aria-pressed="false">Sound on</button>
+    </nav>
+  </div>
+</header>
