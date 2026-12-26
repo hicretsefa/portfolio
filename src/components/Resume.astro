@@ -1,0 +1,59 @@
+---
+// only shows up when you print the page
+import { ME } from "../me.ts";
+
+const bare = (url: string) => url.replace(/^https:\/\/(www\.)?/, "").replace(/\/$/, "");
+---
+<article class="resume">
+  <header>
+    <h1>{ME.name}</h1>
+    <p>
+      <span>Ontario, Canada</span>
+      <a href={`mailto:${ME.mail}`}>{ME.mail}</a>
+      <a href={ME.site}>{bare(ME.site)}</a>
+      <a href={ME.github}>{bare(ME.github)}</a>
+      <a href={ME.linkedin}>{bare(ME.linkedin)}</a>
+    </p>
+  </header>
+
+  <h2>Education</h2>
+  <section>
+    <h3>Sheridan College</h3>
+    <p>Computer Systems Technology, Software Development and Network Engineering. In progress, taking 3rd and 4th semester courses.</p>
+  </section>
+
+  <h2>Projects</h2>
+  <section>
+    <h3>Headsign <a href="https://headsign.vercel.app">headsign.vercel.app</a></h3>
+    <p>Live departure sign for Sheridan's three campuses. Next.js, React, TypeScript, Postgres, canvas.</p>
+    <ul>
+      <li>Puts four transit agencies on one board, three of them with live vehicle data</li>
+      <li>Predicts delays of trips that haven't started, by following the vehicle that is going to run them</li>
+      <li>Plans trips between campuses with RAPTOR, checked against brute force on 150 random networks</li>
+      <li>Boils 7.4 million timetable rows down to a few small json files, so the server does almost nothing</li>
+      <li>Logs how late buses really are with a scheduled job inside Postgres</li>
+    </ul>
+  </section>
+  <section>
+    <h3>Cablesalad <a href="https://cablesalad.vercel.app">cablesalad.vercel.app</a></h3>
+    <p>Network simulator that runs in a browser tab. TypeScript, React, SVG, canvas, Postgres.</p>
+    <ul>
+      <li>Ethernet, VLANs, spanning tree, ARP, IPv4, RIP, DHCP, DNS, NAT, access lists, ICMP and TCP, no libraries</li>
+      <li>Packets are real bytes with real checksums, captures open in Wireshark</li>
+      <li>11 broken networks to fix, graded by pinging through a second copy of the lab</li>
+      <li>117 unit tests, 30 browser tests with accessibility checks, all of them run on every push</li>
+    </ul>
+  </section>
+  <section>
+    <h3>Portfolio <a href={ME.site}>{bare(ME.site)}</a></h3>
+    <p>Laptop lid with stickers that peel off like paper. Astro and TypeScript, no framework in the browser.</p>
+  </section>
+
+  <h2>Skills</h2>
+  <dl>
+    <dt>Languages</dt><dd>TypeScript, JavaScript, Java, SQL, HTML, CSS</dd>
+    <dt>Web</dt><dd>React, Next.js, Astro, Vite, Node.js, SVG, canvas</dd>
+    <dt>Networks</dt><dd>TCP/IP, subnetting, VLANs, spanning tree, routing, DHCP, DNS, NAT, ACLs</dd>
+    <dt>Tools</dt><dd>Git, GitHub Actions, Postgres, Supabase, Vitest, Playwright</dd>
+  </dl>
+</article>

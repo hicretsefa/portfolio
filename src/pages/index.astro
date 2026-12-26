@@ -1,0 +1,28 @@
+---
+import Bottom from "../components/Bottom.astro";
+import Cablesalad from "../components/Cablesalad.astro";
+import Headsign from "../components/Headsign.astro";
+import Lid from "../components/Lid.astro";
+import Receipts from "../components/Receipts.astro";
+import Resume from "../components/Resume.astro";
+import Page from "../layouts/Page.astro";
+---
+<Page
+  title="Hicret Sefa, makes software you can poke at"
+  about="Software development and network engineering student at Sheridan. A live flip-dot bus sign, a network lab in a browser tab, and a laptop full of stickers that peel off."
+>
+  <Lid />
+  <main>
+    <Headsign />
+    <Cablesalad />
+    <Receipts />
+  </main>
+  <Bottom />
+  <Resume />
+  <script>
+    import "../scripts/stickers.ts";
+    import "../scripts/top.ts";
+    import "../scripts/sign.ts";
+    import "../scripts/minilab.ts";
+  </script>
+</Page>

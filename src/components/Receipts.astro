@@ -1,0 +1,76 @@
+---
+const H = "https://github.com/hicretsefa/headsign/blob/main";
+const C = "https://github.com/hicretsefa/cablesalad/blob/main";
+const P = "https://github.com/hicretsefa/portfolio/blob/main";
+
+type Line = [what: string, file: string, url: string];
+// if i cant link to it, it doesnt go on the list
+const LIST: { can: string; lines: Line[] }[] = [
+  {
+    can: "Write a protocol from scratch",
+    lines: [
+      ["VLANs and spanning tree", "switch.ts", `${C}/src/engine/switch.ts`],
+      ["TCP, the small version", "tcp.ts", `${C}/src/engine/tcp.ts`],
+      ["Routing with RIP", "rip.ts", `${C}/src/engine/rip.ts`],
+    ],
+  },
+  {
+    can: "Get through messy data",
+    lines: [["7.4 million timetable rows", "build-data.ts", `${H}/scripts/build-data.ts`]],
+  },
+  {
+    can: "Use an algorithm, then check it",
+    lines: [
+      ["RAPTOR trip planner", "raptor.ts", `${H}/lib/raptor.ts`],
+      ["The same with brute force, 150x", "raptor.test.ts", `${H}/tests/raptor.test.ts`],
+    ],
+  },
+  {
+    can: "Let Postgres do the work",
+    lines: [
+      ["Job that logs how late buses are", "schema.sql", `${H}/supabase/schema.sql`],
+      ["Two functions, that's the whole API", "schema.sql", `${C}/supabase/schema.sql`],
+    ],
+  },
+  {
+    can: "Draw things that feel real",
+    lines: [
+      ["Flip dots", "sign.ts", `${H}/lib/flipdot/sign.ts`],
+      ["Cables that hang", "ropes.ts", `${C}/src/ui/ropes.ts`],
+      ["Stickers that peel", "fold.ts", `${P}/src/lib/fold.ts`],
+    ],
+  },
+  {
+    can: "Test before I believe myself",
+    lines: [
+      ["Headsign, every push", "actions", "https://github.com/hicretsefa/headsign/actions"],
+      ["Cablesalad, every push", "actions", "https://github.com/hicretsefa/cablesalad/actions"],
+    ],
+  },
+];
+---
+<section id="receipts" class="receipts" aria-labelledby="h-receipts">
+  <div>
+    <h2 id="h-receipts">What I can do, with receipts</h2>
+    <p class="what">If I can't link to it, it's not on the list.</p>
+  </div>
+  <div class="slip"><div class="paper">
+    <p class="shop" aria-hidden="true">HICRET SEFA</p>
+    <p class="served">Served by: me. Every line opens the file.</p>
+    {
+      LIST.map(({ can, lines }) => (
+        <div class="item">
+          <h3>{can}</h3>
+          <ul>
+            {lines.map(([what, file, url]) => (
+              <li><a href={url}><span>{what}</span><i aria-hidden="true"></i><b>{file}</b></a></li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+    <p class="total"><span>Total</span><span>3 repos</span></p>
+    <p class="served">From school also Java, and a lot of subnetting on paper.</p>
+    <p class="returns">Found a bug? <a href="https://github.com/hicretsefa/portfolio/issues">Returns are open 24/7</a></p>
+  </div></div>
+</section>

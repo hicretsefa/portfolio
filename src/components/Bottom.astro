@@ -1,0 +1,43 @@
+---
+import { LID } from "../lid.ts";
+import { ME } from "../me.ts";
+import Week from "./Week.astro";
+---
+<section id="about" class="about" aria-labelledby="h-about">
+  <h2 id="h-about">It's Turkish for migration.</h2>
+  <Week />
+  <div class="text">
+    <p>My name, I mean. You say it hij-ret, the c is a j. Running in production, no rollbacks so far.</p>
+    <p>
+      I'm in Software Development and Network Engineering at Sheridan, taking 3rd and 4th semester courses at the same
+      time rn. My calendar looks exactly how you'd expect.
+    </p>
+    <p>
+      I like software that looks and acts like a real object, not one more dashboard with cards on it. I also like
+      networking, which is mostly staring at a config for an hour until you find the one wrong number.
+    </p>
+  </div>
+</section>
+
+<footer class="under" id="contact">
+  <div class="plate">
+    <i class="screw a"></i><i class="screw b"></i><i class="screw c"></i><i class="screw d"></i>
+    <div class="vents" aria-hidden="true"></div>
+    <div class="found">
+      <h2>If found, please return to</h2>
+      <p class="mail"><a href={`mailto:${ME.mail}`}>{ME.mail}</a></p>
+      <p>
+        Or write me if you have an internship, a weird idea or a broken network. I'm
+        {" "}on <a href={ME.github}>GitHub</a> and <a href={ME.linkedin}>LinkedIn</a> too.
+        {" "}<button type="button" class="textlink" id="copy" data-mail={ME.mail}>Copy the address</button>
+      </p>
+    </div>
+    <div class="spec">
+      <p><b>Model</b> Hicret Sefa, 2026 edition</p>
+      <p><b>Assembled in</b> Ontario, mostly after midnight</p>
+      <p><b>Contains</b> {LID.length} stickers, 0 trackers, 0 cookies. Made with Astro and TypeScript, <a href="https://github.com/hicretsefa/portfolio">the code is here</a></p>
+      <p><b>Letters</b> <a href="https://fonts.google.com/specimen/Radio+Canada">Radio Canada</a>, because I live here</p>
+      <p><b>On paper</b> <button type="button" class="textlink" id="print">print this page</button>, it turns into a resume</p>
+    </div>
+  </div>
+</footer>
