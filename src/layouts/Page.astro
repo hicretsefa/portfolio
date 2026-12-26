@@ -1,0 +1,41 @@
+---
+import "@fontsource-variable/radio-canada/standard.css";
+import "../styles/global.css";
+import { ME } from "../me.ts";
+
+type Props = { title: string; about: string; path?: string; index?: boolean };
+const { title, about, path = "/", index = true } = Astro.props;
+const url = new URL(path, ME.site).href;
+const person = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: ME.name,
+  url: ME.site,
+  sameAs: [ME.github, ME.linkedin],
+  alumniOf: { "@type": "CollegeOrUniversity", name: "Sheridan College" },
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={about} />
+    <link rel="canonical" href={url} />
+    {!index && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#ffcb37" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={about} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={`${ME.site}/og.png`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify(person)} is:inline />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
