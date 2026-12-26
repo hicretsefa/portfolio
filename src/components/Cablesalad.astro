@@ -1,0 +1,52 @@
+---
+import { ORDERS, SOCKET, SWITCH, TILL } from "../lib/gear.ts";
+
+const REPO = "https://github.com/hicretsefa/cablesalad";
+---
+<section id="cablesalad" class="project" aria-labelledby="h-cablesalad">
+  <div class="mini" id="mini">
+    <svg width="0" height="0" aria-hidden="true"><defs><g id="rj45" set:html={SOCKET} /></defs></svg>
+    <div class="ticket">
+      <p class="shop">Baklava &amp; Sons</p>
+      <p>Ticket 04100</p>
+      <p class="says">"I moved the till a little to the left and now it says NO NETWORK. There are 14 people in line."</p>
+      <p>Aunt Nermin, front counter</p>
+      <b class="stamp" aria-hidden="true">Fixed</b>
+    </div>
+    <div class="kit till" data-kit="till" set:html={TILL} />
+    <div class="kit switch" data-kit="switch" set:html={SWITCH} />
+    <div class="kit orders" data-kit="orders" set:html={ORDERS} />
+    <svg class="wires" aria-hidden="true"></svg>
+    <div class="mails" aria-hidden="true"></div>
+    <button type="button" class="plug" id="plug" aria-label="Plug the till's loose cable into the switch"></button>
+    <p class="tip" id="minitip">drag the plug into the switch</p>
+    <p class="sr" id="ministate" aria-live="polite"></p>
+  </div>
+  <div class="story">
+    <header>
+      <h2 id="h-cablesalad">Cablesalad</h2>
+      <p class="what">A network lab in a browser tab. The thing above is a tiny piece of it.</p>
+      <p class="go">
+        <a class="label" href="https://cablesalad.vercel.app">Open the whole lab</a>
+        <a class="label" href={REPO}>See the code</a>
+      </p>
+    </header>
+    <div class="text">
+      <p>
+        I wanted something like Packet Tracer, but without the install and the login. So I wrote a network from scratch:
+        switches, routers, DHCP, DNS, NAT, spanning tree and a small TCP, all running in your tab.
+      </p>
+      <p>
+        <strong>The tricky bit:</strong> nothing in there is allowed to cheat. Every packet is real bytes with real
+        checksums, so you can save what you captured
+        {" "}and <a href={`${REPO}/blob/main/src/engine/pcapng.ts`}>open it in Wireshark</a>. When a packet dies, a sticky note
+        tells you why.
+      </p>
+      <p>
+        There are 11 tickets from a family bakery with more cables than customers. They get checked by pinging for real
+        in a second copy of your lab, so any fix that works counts, not only mine.
+      </p>
+      <p class="made">TypeScript, React, SVG, canvas, Postgres. The network part has zero dependencies.</p>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,40 @@
+---
+const REPO = "https://github.com/hicretsefa/headsign";
+---
+<section id="headsign" class="project" aria-labelledby="h-headsign">
+  <div class="signbox">
+    <canvas id="sign" role="img" aria-label="A flip-dot bus sign"></canvas>
+    <noscript>This sign needs JavaScript. The real one is on headsign.vercel.app.</noscript>
+  </div>
+  <form class="signform" id="signform">
+    <label for="words">Put your own words on it</label>
+    <input id="words" maxlength="60" autocomplete="off" spellcheck="false" placeholder="im on the bus" />
+    <p id="signstate" aria-live="polite"></p>
+  </form>
+  <div class="story">
+    <header>
+      <h2 id="h-headsign">Headsign</h2>
+      <p class="what">A live flip-dot bus sign for Sheridan's three campuses.</p>
+      <p class="go">
+        <a class="label" href="https://headsign.vercel.app">Open it</a>
+        <a class="label" href={REPO}>See the code</a>
+      </p>
+    </header>
+    <div class="text">
+      <p>
+        Sheridan's campuses are in three different cities, and four bus companies drive to them. None of their apps show
+        you the other ones. So I put everything on one sign, and it looks like the front of a bus because why not.
+      </p>
+      <p>
+        <strong>The tricky bit:</strong> a bus that hasn't started its trip yet has no live data, so apps show you the
+        timetable and hope. But the feed does say which bus is going to drive it. Headsign checks what that bus is doing
+        right now. If it's stuck on its previous run, yours is late too.
+      </p>
+      <p>
+        It plans trips between campuses as well, with <a href={`${REPO}/blob/main/lib/raptor.ts`}>RAPTOR</a>, the
+        algorithm real trip planners are built on, and tells you when a late bus is about to break your transfer.
+      </p>
+      <p class="made">Next.js, TypeScript, canvas, Postgres, live protobuf feeds. 7.4 million timetable rows go in, a few small json files come out.</p>
+    </div>
+  </div>
+</section>
