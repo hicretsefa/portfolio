@@ -1,0 +1,35 @@
+---
+import Sticker from "../components/Sticker.astro";
+import Page from "../layouts/Page.astro";
+import { type Placed, spots } from "../lid.ts";
+import { pigeon } from "../stickers/small.ts";
+
+// where it used to be, and where it is now
+const was = { x: 74, y: 40, w: 30, r: 5 };
+const wasTall = { x: 56, y: 29, w: 66, r: 6 };
+const fell: Placed = {
+  id: "pigeon",
+  art: pigeon,
+  wide: { x: 87, y: 96, w: 28, r: 61 },
+  tall: { x: 72, y: 75, w: 56, r: 64 },
+};
+---
+<Page title="This one fell off, Hicret Sefa" about="There is no page at this address." index={false}>
+  <main class="top lost">
+    <div class="lid" data-forget="1">
+      <svg class="ghost" style={spots(was, wasTall)} viewBox={`0 0 ${pigeon.w} ${pigeon.h}`} aria-hidden="true">
+        <use href="#shape-pigeon" stroke-width={pigeon.rim * 2} />
+      </svg>
+      <p class="vinyl" aria-hidden="true"><span>Packet</span> <span>loss.</span></p>
+      <div class="notch"></div>
+      <Sticker {...fell} i={3} />
+    </div>
+    <div class="desk">
+      <h1>No page here</h1>
+      <p>The pigeon was supposed to bring it. You can stick it back on, or <a href="/">go to the start page</a>.</p>
+    </div>
+  </main>
+  <script>
+    import "../scripts/stickers.ts";
+  </script>
+</Page>
