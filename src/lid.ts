@@ -42,7 +42,7 @@ export const LID: Placed[] = [
     id: "pigeon",
     art: pigeon,
     wide: { x: 89, y: 24, w: 17, r: 5 },
-    tall: { x: 82, y: 70.5, w: 31, r: 6 },
+    tall: { x: 82, y: 68.8, w: 30, r: 6 },
   },
   {
     id: "seal",
@@ -84,7 +84,7 @@ export const LID: Placed[] = [
     id: "headsign",
     art: headsign,
     wide: { x: 61, y: 29, w: 22.5, r: 4 },
-    tall: { x: 72, y: 50.5, w: 46, r: 5 },
+    tall: { x: 72, y: 49.6, w: 45, r: 5 },
     link: { to: "#headsign", says: "Headsign, a bus sign for Sheridan. The plate says HIJ RET" },
   },
   {

@@ -289,6 +289,51 @@ button {
   text-underline-offset: 3px;
 }
 
+/* not enough room for three things next to each other */
+@media (max-width: 1240px) {
+  .desk {
+    grid-template-columns: auto 1fr;
+  }
+  .desk nav {
+    grid-column: 2;
+  }
+  .desk p {
+    align-self: end;
+    max-width: 62ch;
+  }
+  .desk h1 {
+    grid-row: 1 / 3;
+  }
+  .lid {
+    height: calc(100svh - 190px);
+  }
+}
+@media (max-width: 760px) {
+  .desk {
+    grid-template-columns: 1fr;
+  }
+  .desk h1,
+  .desk nav {
+    grid-area: auto;
+  }
+}
+/* a phone on its side */
+@media (max-height: 500px) and (min-aspect-ratio: 1 / 1) {
+  .lid {
+    height: calc(100svh - 44px);
+    min-height: 270px;
+  }
+}
+@media (min-width: 1900px) {
+  body {
+    font-size: 21px;
+  }
+  main,
+  .about {
+    max-width: 1640px;
+  }
+}
+
 @media (max-aspect-ratio: 1 / 1) {
   .lid {
     --u: min(1cqw, 0.66cqh);
@@ -317,6 +362,10 @@ button {
   .desk {
     grid-template-columns: 1fr;
     padding-top: 34px;
+  }
+  .desk h1,
+  .desk nav {
+    grid-area: auto;
   }
 }
 
